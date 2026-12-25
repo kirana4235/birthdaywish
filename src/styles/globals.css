@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-main: #090909;
+  --bg-secondary: #171717;
+  --accent-gold: #d6b879;
+  --accent-gold-light: #e8d3a2;
+  --text-ivory: #f4efe6;
+  --text-muted: #a8a29e;
+  --border-subtle: rgba(214, 184, 121, 0.16);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-main);
+    color: var(--text-ivory);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: var(--bg-main);
+    color: var(--text-ivory);
+    overflow-x: hidden;
+    min-height: 100vh;
+    position: relative;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-editorial {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+
+  /* Custom refined focus ring */
+  :focus-visible {
+    outline: 1.5px solid var(--accent-gold);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* Minimal custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--bg-main);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(214, 184, 121, 0.28);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(214, 184, 121, 0.5);
+  }
+}
+
+/* Subtle editorial film grain overlay */
+.film-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+/* Hairline gold horizontal rule */
+.gold-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(214, 184, 121, 0.42) 50%,
+    transparent 100%
+  );
+}
+
+/* Subtle gold gradient text */
+.text-gold-gradient {
+  background: linear-gradient(125deg, #f0dfb5 0%, #d6b879 48%, #b39252 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
